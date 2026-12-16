@@ -20,7 +20,7 @@ gradle --no-daemon :app:assembleDebug
 APK: `app/build/outputs/apk/debug/app-debug.apk`
 
 ## GitHub Actions
-Push this project to a GitHub repository's `main` branch. The workflow at `.github/workflows/android-debug.yml` builds the debug APK and uploads it as the `arc-agent-debug-apk` artifact. It can also be started manually from Actions → ARC Agent Android Debug APK → Run workflow.
+Push this project to a GitHub repository's `main` branch. The workflow at `.github/workflows/android-debug.yml` uses `android-actions/setup-android@v4` and installs Android SDK Platform 35 + Build Tools 35.0.0 through the action. It then builds the debug APK and uploads it as the `arc-agent-debug-apk` artifact. It can also be started manually from Actions → ARC Agent Android Debug APK → Run workflow.
 
 ## Initial architecture decision
 - App/UI: Kotlin + Jetpack Compose.
